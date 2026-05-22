@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaDash | Advanced Analytics & CRUD CRM Dashboard</title>
+    <meta name="description" content="NovaDash is a glassmorphic admin dashboard featuring SVG telemetry charts, dynamic user CRUD operations, and theme switcher settings.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Spotlight background glows -->
+    <div class="dash-glow spotlight-1"></div>
+    <div class="dash-glow spotlight-2"></div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i data-lucide="activity" class="brand-icon"></i>
+                <span>Nova<span class="accent-color">Dash</span></span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#overview" class="menu-item active" data-tab="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#users" class="menu-item" data-tab="users">
+                    <i data-lucide="users"></i>
+                    <span>User Directory</span>
+                </a>
+                <a href="#telemetry" class="menu-item" data-tab="telemetry">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>System Stats</span>
+                </a>
+                <a href="#settings" class="menu-item" data-tab="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="profile-card">
+                    <div class="profile-avatar">AK</div>
+                    <div class="profile-info">
+                        <span class="profile-name">Amr Khaled</span>
+                        <span class="profile-role">Workspace Owner</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="main-content">
+            <!-- Header Navbar -->
+            <header class="top-nav">
+                <div class="header-left">
+                    <button class="dash-menu-toggle" id="dash-menu-toggle" aria-label="Toggle Sidebar">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="breadcrumbs">
+                        <span class="crumb parent">Console</span>
+                        <span class="crumb-separator">/</span>
+                        <span class="crumb active" id="current-tab-title">Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Theme Controls -->
+                    <div class="theme-switcher-wrapper">
+                        <button class="theme-btn active" id="theme-dark" title="Dark Theme">
+                            <i data-lucide="moon"></i>
+                        </button>
+                        <button class="theme-btn" id="theme-light" title="Light Theme">
+                            <i data-lucide="sun"></i>
+                        </button>
+                        <button class="theme-btn" id="theme-system" title="System Match">
+                            <i data-lucide="laptop"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="user-avatar-indicator">
+                        <span class="pulse-dot"></span>
+                        <div class="avatar-letter">A</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Viewports -->
+            <div class="tab-viewport" id="viewport-overview">
+                <!-- Overview Stats Grid -->
+                <div class="metrics-grid">
+                    <div class="glass-card metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">Monthly Revenue</span>
+                            <div class="metric-icon-box blue-box">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="metric-val">$48,259.00</div>
+                        <div class="metric-trend up">
+                            <i data-lucide="trending-up"></i>
+                            <span>+12.4% from last month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">Active Users</span>
+                            <div class="metric-icon-box purple-box">
+                                <i data-lucide="users"></i>
+                            </div>
+                        </div>
+                        <div class="metric-val" id="total-users-metric">1,280</div>
+                        <div class="metric-trend up">
+                            <i data-lucide="trending-up"></i>
+                            <span>+4.8% weekly signups</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-card">
+                        <div class="metric-header">
+                            <span class="metric-title">CPU Load</span>
+                            <div class="metric-icon-box green-box">
+                                <i data-lucide="activity"></i>
+                            </div>
+                        </div>
+                        <div class="metric-val" id="cpu-load-metric">14.2%</div>
+                        <div class="metric-trend stability">
+                            <i data-lucide="check"></i>
+                            <span>All clusters healthy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry SVG Charts Row -->
+                <div class="charts-row">
+                    <div class="glass-card chart-card">
+                        <div class="chart-header">
+                            <h3>Workspace Traffic & Conversion</h3>
+                            <div class="chart-header-controls">
+                                <div class="chart-actions">
+                                    <button class="chart-tab active" data-chart-range="7d">7 Days</button>
+                                    <button class="chart-tab" data-chart-range="30d">30 Days</button>
+                                </div>
+                                <button class="btn-ai-forecast" id="btn-ai-forecast">
+                                    <i data-lucide="sparkles"></i>
+                                    <span>AI Forecast</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-visual-wrapper">
+                            <!-- Beautiful Animated Line Chart built via dynamic SVG pathing -->
+                            <svg class="telemetry-svg" id="traffic-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="svg-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="rgba(124, 58, 237, 0.4)"/>
+                                        <stop offset="100%" stop-color="rgba(124, 58, 237, 0)"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="chart-area-path" fill="url(#svg-grad)" d=""></path>
+                                <path id="chart-line-path" fill="none" stroke="#a78bfa" stroke-width="3" d=""></path>
+                                <path id="chart-forecast-path" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="5,5" d="" class="d-none"></path>
+                                <g id="chart-grid-lines" stroke="rgba(255,255,255,0.05)" stroke-width="1"></g>
+                                <g id="chart-dots"></g>
+                            </svg>
+                        </div>
+                        <!-- AI Forecast Report Card -->
+                        <div class="ai-forecast-card d-none" id="ai-forecast-report">
+                            <div class="ai-forecast-header">
+                                <i data-lucide="sparkles"></i>
+                                <h4>AI Telemetry Projection Engine</h4>
+                            </div>
+                            <div class="ai-forecast-content">
+                                <p id="ai-forecast-text">Analyzing trend patterns... Generating projections...</p>
+                                <ul class="ai-forecast-list" id="ai-forecast-bullets">
+                                    <!-- Dynamic AI Bullet items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embed Quick Directory -->
+                <div class="glass-card user-table-card">
+                    <div class="card-table-header">
+                        <div class="table-title-box">
+                            <h3>User Management Console</h3>
+                            <p>Real-time CRUD table. Edit roles, add new records, filter instantly.</p>
+                        </div>
+                        <div class="table-actions">
+                            <div class="table-search-bar">
+                                <input type="text" id="user-search" placeholder="Search directory...">
+                                <i data-lucide="search" class="search-icon"></i>
+                            </div>
+                            <button class="btn btn-accent btn-sm" id="btn-add-user">
+                                <i data-lucide="plus"></i>
+                                <span>Add User</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-overflow-wrapper">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>User Info</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Joined Date</th>
+                                    <th class="actions-col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <!-- Dynamic rows loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Stats View -->
+            <div class="tab-viewport d-none" id="viewport-telemetry">
+                <div class="glass-card">
+                    <h2>Advanced Cluster Metrics</h2>
+                    <p>Simulating dynamic microservice telemetry channels.</p>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-bar-card">
+                            <div class="bar-header">
+                                <span>API Service Latency</span>
+                                <span class="bar-val">42ms</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div class="telemetry-bar-card">
+                            <div class="bar-header">
+                                <span>Database IOPS Capacity</span>
+                                <span class="bar-val">78%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill warning" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div class="telemetry-bar-card">
+                            <div class="bar-header">
+                                <span>Web Server Memory utilization</span>
+                                <span class="bar-val">49%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 49%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="tab-viewport d-none" id="viewport-settings">
+                <div class="glass-card settings-card">
+                    <h2>Workspace Parameters</h2>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Workspace Title</label>
+                            <input type="text" value="NovaDash Premium CRM" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Telemetry Interval</label>
+                            <select class="form-select">
+                                <option value="1s">1 Second Realtime</option>
+                                <option value="5s" selected>5 Seconds</option>
+                                <option value="30s">30 Seconds</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-accent btn-sm">Save Config</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit User Glassmorphic Modal -->
+    <div class="modal-overlay" id="user-modal-overlay">
+        <div class="glass-card modal-container">
+            <button class="modal-close" id="modal-close" aria-label="Close form">
+                <i data-lucide="x"></i>
+            </button>
+            <h2 id="modal-title">Create New Account</h2>
+            <p class="modal-subtitle">Add records to the live dashboard workspace.</p>
+            
+            <form id="user-form">
+                <input type="hidden" id="user-id-field">
+                
+                <div class="form-group">
+                    <label for="user-name">Full Name</label>
+                    <input type="text" id="user-name" required placeholder="Marcus Aurelius">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" required placeholder="marcus@empire.io">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="user-role">Workspace Role</label>
+                        <select id="user-role">
+                            <option value="Admin">Administrator</option>
+                            <option value="Editor">Editor</option>
+                            <option value="Viewer" selected>Viewer</option>
+                        </select>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="user-status">Status</label>
+                        <select id="user-status">
+                            <option value="Active" selected>Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-accent btn-full" id="btn-modal-submit">
+                    <span>Add User Account</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
